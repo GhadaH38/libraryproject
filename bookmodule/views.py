@@ -1,3 +1,22 @@
 from django.shortcuts import render
+from django.http import HttpResponse
 
-# Create your views here.
+def index(request):
+    name = request.GET.get("name") or "world!"
+    return render(request, "bookmodule/index.html", {"name": name})
+
+def index2(request, val1=0):
+    return HttpResponse("value1 = " + str(val1))
+
+def about(request):
+    return render(request, "bookmodule/about.html")
+
+def viewbook(request, bookId):
+    book = {
+        "id": bookId,
+        "title": "Python Programming",
+        "author": "John Doe",
+        "description": "This is a sample book description."
+    }
+
+    return render(request, "bookmodule/show.html", {"book": book})
